@@ -1,0 +1,68 @@
+# Configuration file for Neural Behavior Forecasting Pipeline
+
+# Model configuration
+model:
+  type: "hybrid"  # Options: "lstm", "gru", "hybrid"
+  parameters:
+    input_dim: 32          # Number of neural signal channels
+    hidden_dim: 64         # Hidden dimension for recurrent layers
+    output_dim: 4          # Number of behavioral features to predict
+    num_layers: 2          # Number of recurrent/encoder layers
+    dropout: 0.1           # Dropout rate
+    bidirectional: false   # Use bidirectional LSTM/GRU
+    prediction_horizon: 10 # Number of time steps to forecast ahead
+    num_encoder_layers: 2  # For hybrid model only
+    num_lstm_layers: 1     # For hybrid model only
+    use_attention: true    # For hybrid model only
+
+# Data configuration
+data:
+  use_synthetic: true      # Use synthetic data for demo (set to false for real data)
+  num_samples: 1000        # Number of samples (for synthetic data)
+  sequence_length: 50      # Length of input sequences
+  noise_level: 0.1         # Noise level in synthetic data
+  # Add paths for real data:
+  # neural_data_path: "path/to/neural/data.npy"
+  # behavior_data_path: "path/to/behavior/data.npy"
+
+# Preprocessing configuration
+preprocessing:
+  enabled: false           # Enable signal preprocessing
+  sampling_rate: 1000.0    # Sampling rate in Hz
+  notch_freq: 60.0         # Notch filter frequency (set to null to disable)
+  lowcut: 1.0              # Low cut-off frequency for bandpass (set to null to disable)
+  highcut: 300.0           # High cut-off frequency for bandpass (set to null to disable)
+  normalization: "robust"  # Options: "robust", "standard"
+
+# Training configuration
+training:
+  epochs: 100              # Number of training epochs
+  batch_size: 32           # Batch size
+  learning_rate: 0.001     # Initial learning rate
+  optimizer: "adam"        # Options: "adam", "adamw", "sgd"
+  weight_decay: 0.00001    # Weight decay (L2 regularization)
+  momentum: 0.9            # Momentum for SGD optimizer
+  loss_function: "mse"     # Options: "mse", "mae", "huber"
+  huber_delta: 1.0         # Delta parameter for Huber loss
+  
+  # Learning rate scheduler
+  scheduler: "plateau"     # Options: "plateau", "cosine", null
+  scheduler_factor: 0.5    # Factor for ReduceLROnPlateau
+  scheduler_patience: 5    # Patience for ReduceLROnPlateau
+  
+  # Early stopping
+  use_early_stopping: true
+  early_stopping_patience: 10
+  early_stopping_min_delta: 0.0
+  
+  # Gradient clipping
+  gradient_clip: 1.0       # Gradient clipping threshold (0 to disable)
+
+# Training split
+train_split: 0.8           # Fraction of data for training (rest for validation)
+
+# Output configuration
+output_dir: "./outputs"    # Directory to save outputs
+
+# Reproducibility
+seed: 42                   # Random seed for reproducibility
